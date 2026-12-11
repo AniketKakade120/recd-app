@@ -66,55 +66,64 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto pb-24 lg:pb-12 page-enter">
+    <div className="max-w-[1200px] mx-auto pb-8 lg:pb-12 page-enter">
       {/* 1. PROFILE HERO */}
-      <div className="relative w-full rounded-b-3xl overflow-hidden mb-8 border-b border-border bg-ink">
+      <div className="relative w-full rounded-2xl sm:rounded-b-3xl overflow-hidden mb-6 sm:mb-8 border border-border sm:border-t-0 bg-ink">
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cinema-red/20 via-background to-background opacity-60" />
         
-        <div className="relative z-10 px-4 sm:px-8 pt-12 pb-8 flex flex-col md:flex-row items-center md:items-end gap-6 md:gap-8">
+        <div className="relative z-10 px-4 sm:px-8 pt-6 pb-6 sm:pt-12 sm:pb-8 flex flex-col md:flex-row items-center md:items-end gap-4 sm:gap-6 md:gap-8">
           <div className="shrink-0 p-1 rounded-full bg-surface border border-border/50 shadow-2xl">
             <UserAvatar name={currentUser.displayName} size="xl" />
           </div>
           
           <div className="flex-1 text-center md:text-left">
-            <h1 className="text-4xl md:text-5xl font-bold font-editorial text-bone tracking-tight mb-1">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold font-editorial text-bone tracking-tight mb-1">
               {currentUser.displayName}
             </h1>
-            <p className="text-cinema-red font-medium mb-3">@{currentUser.username}</p>
-            <p className="text-sm text-bone/80 max-w-lg mx-auto md:mx-0 mb-4 leading-relaxed">
-              &ldquo;{currentUser.bio}&rdquo;
-            </p>
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-              <span className="inline-flex items-center px-3 py-1 bg-cinema-red/10 border border-cinema-red/20 rounded-lg text-xs font-bold text-cinema-red uppercase tracking-widest">
+            <p className="text-cinema-red text-sm font-medium mb-2.5 sm:mb-3">@{currentUser.username}</p>
+            {currentUser.bio && (
+              <p className="text-xs sm:text-sm text-bone/80 max-w-lg mx-auto md:mx-0 mb-3.5 sm:mb-4 leading-relaxed">
+                &ldquo;{currentUser.bio}&rdquo;
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3">
+              <span className="inline-flex items-center px-3 py-1 bg-cinema-red/10 border border-cinema-red/20 rounded-lg text-[11px] sm:text-xs font-bold text-cinema-red uppercase tracking-widest">
                 {currentUser.tasteArchetype}
               </span>
-              <span className="inline-flex items-center px-3 py-1 bg-surface border border-border rounded-lg text-xs font-bold text-bone uppercase tracking-widest">
+              <span className="inline-flex items-center px-3 py-1 bg-surface border border-border rounded-lg text-[11px] sm:text-xs font-bold text-bone uppercase tracking-widest">
                 {tasteScore.label}
               </span>
             </div>
           </div>
           
-          <div className="flex flex-row md:flex-col gap-3 w-full md:w-auto">
+          <div className="flex flex-col gap-2.5 w-full md:w-auto pt-1 sm:pt-0">
             <Link 
               href="/journal"
-              className="flex-1 md:flex-none px-6 py-2.5 bg-cinema-red text-bone font-bold rounded-xl btn-press hover:bg-cinema-red/90 text-sm flex items-center justify-center gap-2 shadow-lg shadow-cinema-red/20"
+              className="w-full md:w-auto min-h-[44px] px-6 py-2.5 bg-cinema-red text-bone font-bold rounded-xl btn-press hover:bg-cinema-red/90 text-sm flex items-center justify-center gap-2 shadow-lg shadow-cinema-red/20"
             >
               Verdict Journal
             </Link>
-            <div className="flex gap-3 w-full">
+            <div className="flex gap-2.5 w-full">
               <button 
                 onClick={() => setShowEditProfileModal(true)}
-                className="flex-1 md:flex-none px-6 py-2.5 bg-surface border border-border text-bone font-bold rounded-xl btn-press hover:bg-surface-hover text-sm"
+                className="flex-1 md:flex-none min-h-[44px] px-5 py-2.5 bg-surface border border-border text-bone font-bold rounded-xl btn-press hover:bg-surface-hover text-sm"
               >
                 Edit
               </button>
+              <Link
+                href="/settings"
+                className="flex-1 md:flex-none min-h-[44px] px-5 py-2.5 bg-surface border border-border text-bone/80 font-bold rounded-xl btn-press hover:bg-surface-hover text-sm flex items-center justify-center"
+              >
+                Settings
+              </Link>
               <button 
                 onClick={() => {
                   logout();
                   router.push('/');
                 }}
-                className="flex-1 md:flex-none px-6 py-2.5 bg-ink border border-border text-muted hover:text-cinema-red transition-colors font-bold rounded-xl btn-press text-sm flex items-center justify-center"
+                aria-label="Logout"
+                className="w-11 h-11 md:w-auto md:px-4 bg-ink border border-border text-muted hover:text-cinema-red transition-colors font-bold rounded-xl btn-press text-sm flex items-center justify-center shrink-0"
                 title="Logout"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -125,35 +134,35 @@ export default function ProfilePage() {
       </div>
 
       {/* STATS STRIP (Mobile only, desktop moves to sidebar) */}
-      <div className="md:hidden px-4 mb-8">
-          <div className="grid grid-cols-3 gap-2 bg-surface border border-border rounded-2xl p-4">
+      <div className="md:hidden mb-6">
+          <div className="grid grid-cols-3 gap-2 bg-surface border border-border rounded-2xl p-3.5">
             <div className="text-center">
-              <p className="text-xl font-bold text-bone">{tasteScore.score}</p>
+              <p className="text-xl font-bold text-bone tabular-nums">{tasteScore.score}</p>
               <p className="text-[10px] text-muted uppercase tracking-wider">Score</p>
             </div>
-            <div className="text-center">
-              <p className="text-xl font-bold text-bone">{given.length}</p>
+            <div className="text-center border-x border-white/[0.06]">
+              <p className="text-xl font-bold text-bone tabular-nums">{given.length}</p>
               <p className="text-[10px] text-muted uppercase tracking-wider">Picks</p>
             </div>
             <div className="text-center">
-              <p className="text-xl font-bold text-bone">{givenVerdicts.length}</p>
+              <p className="text-xl font-bold text-bone tabular-nums">{givenVerdicts.length}</p>
               <p className="text-[10px] text-muted uppercase tracking-wider">Verdicts</p>
             </div>
           </div>
       </div>
 
-      <div className="px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         
         {/* MAIN COLUMN */}
         <div className="lg:col-span-8 min-w-0">
           
           {/* TABS */}
-          <div className="flex overflow-x-auto hide-scrollbar border-b border-border mb-8 pb-px gap-6">
+          <div className="flex overflow-x-auto hide-scrollbar border-b border-border mb-6 sm:mb-8 pb-px gap-5 sm:gap-6">
             {(['overview', 'given', 'received', 'rated', 'crew'] as TabType[]).map(tab => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`pb-3 text-sm font-bold capitalize whitespace-nowrap transition-colors relative ${
+                className={`min-h-[44px] py-2.5 text-xs sm:text-sm font-bold capitalize whitespace-nowrap transition-colors relative ${
                   activeTab === tab ? 'text-bone' : 'text-muted hover:text-bone/80'
                 }`}
               >

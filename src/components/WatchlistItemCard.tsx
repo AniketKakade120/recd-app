@@ -75,16 +75,19 @@ export default function WatchlistItemCard({ item }: WatchlistItemCardProps) {
           />
         )}
 
-        {/* More Menu Trigger */}
+        {/* More Menu Trigger (Always visible on touch devices) */}
         <button 
           onClick={() => setShowMenu(!showMenu)}
-          className="absolute top-2 right-2 p-2 bg-black/40 backdrop-blur-md rounded-full text-bone opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-cinema-red"
+          aria-label="More options"
+          className="absolute top-2 right-2 w-9 h-9 flex items-center justify-center bg-black/55 backdrop-blur-md rounded-full text-bone opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity z-20 hover:bg-cinema-red"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
         </button>
 
         {showMenu && (
-          <div className="absolute top-12 right-2 w-48 bg-bone rounded-2xl shadow-2xl overflow-hidden z-20 animate-in fade-in zoom-in-95 duration-200">
+          <>
+            <div className="fixed inset-0 z-10" onClick={() => setShowMenu(false)} />
+            <div className="absolute top-12 right-2 w-48 bg-bone rounded-2xl shadow-2xl overflow-hidden z-20 animate-in fade-in zoom-in-95 duration-200">
             <div className="py-1">
               <button 
                 onClick={() => { setShowAddToList(true); setShowMenu(false); }}
@@ -128,10 +131,11 @@ export default function WatchlistItemCard({ item }: WatchlistItemCardProps) {
               </button>
             </div>
           </div>
+          </>
         )}
         
         {/* Overlay context */}
-        <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/95 via-black/40 to-transparent">
+        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5 bg-gradient-to-t from-black/95 via-black/40 to-transparent">
           <div className="flex items-center justify-between gap-2">
             <div className="flex flex-col gap-2">
               {item.verdictState === 'verdict_given' && item.stamp ? (
@@ -168,9 +172,9 @@ export default function WatchlistItemCard({ item }: WatchlistItemCardProps) {
       )}
 
       {/* Content Area */}
-      <div className="p-4 flex-1 flex flex-col">
+      <div className="p-3 sm:p-4 flex-1 flex flex-col">
         <div className="mb-2">
-          <h3 className="text-base font-bold text-bone leading-tight group-hover:text-cinema-red transition-colors line-clamp-1">
+          <h3 className="text-sm sm:text-base font-bold text-bone leading-tight group-hover:text-cinema-red transition-colors line-clamp-1">
             {title.title}
           </h3>
           <p className="text-[10px] text-muted uppercase tracking-wider font-semibold mt-1">
@@ -179,26 +183,26 @@ export default function WatchlistItemCard({ item }: WatchlistItemCardProps) {
         </div>
 
         {recommender && (
-          <div className="mt-auto pt-3 flex items-center gap-2 mb-4 border-t border-white/5">
+          <div className="mt-auto pt-2.5 sm:pt-3 flex items-center gap-2 mb-3 sm:mb-4 border-t border-white/5">
             <UserAvatar name={recommender.displayName} size="xs" />
-            <p className="text-[10px] text-bone/70">
-              Rec'd by <span className="font-bold text-bone">{recommender.displayName}</span>
+            <p className="text-[10px] text-bone/70 truncate">
+              Rec&apos;d by <span className="font-bold text-bone">{recommender.displayName}</span>
             </p>
           </div>
         )}
 
         {!recommender && (
-          <div className="mt-auto pt-3 mb-4">
+          <div className="mt-auto pt-2 sm:pt-3 mb-3 sm:mb-4">
              {/* Spacing for manual saves */}
           </div>
         )}
 
-        {/* Action Row */}
-        <div className="grid grid-cols-2 gap-2 mt-auto relative z-10">
+        {/* Action Row (stacked on tight mobile 2-col cards, side-by-side on sm+) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 mt-auto relative z-10">
           {actions.primary && (
             <button 
               onClick={() => handleAction(actions.primary!.action)}
-              className={`py-2 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all btn-press ${
+              className={`min-h-[38px] py-2 px-2 text-[10px] font-black uppercase tracking-wider sm:tracking-widest rounded-lg transition-all btn-press truncate ${
                 actions.primary.variant === 'primary' 
                   ? 'bg-cinema-red text-bone shadow-lg shadow-cinema-red/10' 
                   : 'bg-white/5 text-bone border border-white/10'
@@ -210,7 +214,7 @@ export default function WatchlistItemCard({ item }: WatchlistItemCardProps) {
           {actions.secondary && (
             <button 
               onClick={() => handleAction(actions.secondary!.action)}
-              className="py-2 bg-white/5 border border-white/10 text-bone/70 text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-white/10 transition-all btn-press"
+              className="min-h-[38px] py-2 px-2 bg-white/5 border border-white/10 text-bone/70 text-[10px] font-black uppercase tracking-wider sm:tracking-widest rounded-lg hover:bg-white/10 transition-all btn-press truncate"
             >
               {actions.secondary.label}
             </button>

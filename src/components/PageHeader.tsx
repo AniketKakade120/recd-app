@@ -16,39 +16,46 @@ interface PageHeaderProps {
   mobileBackHref?: string;
 }
 
-export default function PageHeader({ 
-  title, subtitle, action, backButton = false, 
-  breadcrumbItems, mobileBackLabel, mobileBackHref 
+export default function PageHeader({
+  title,
+  subtitle,
+  action,
+  backButton = false,
+  breadcrumbItems,
+  mobileBackLabel,
+  mobileBackHref,
 }: PageHeaderProps) {
   const router = useRouter();
 
   return (
-    <div className="mb-8">
+    <div className="mb-5 sm:mb-8">
       {/* Navigation Layer */}
       {(breadcrumbItems || mobileBackLabel) && (
-        <div className="mb-4">
+        <div className="mb-2 sm:mb-4">
           {breadcrumbItems && <Breadcrumbs items={breadcrumbItems} />}
           {mobileBackLabel && <MobileBackLink label={mobileBackLabel} href={mobileBackHref} />}
         </div>
       )}
 
-      <div className="flex items-start justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
+        <div className="flex items-start gap-3 min-w-0 flex-1">
           {backButton && !breadcrumbItems && !mobileBackLabel && (
-            <button 
+            <button
               onClick={() => router.back()}
-              className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center text-muted hover:text-bone hover:bg-surface-hover hover:border-bone/20 transition-colors btn-press"
+              className="w-11 h-11 rounded-full bg-surface border border-border flex items-center justify-center text-muted hover:text-bone hover:bg-surface-hover hover:border-bone/20 transition-colors btn-press shrink-0"
               aria-label="Go back"
             >
               ←
             </button>
           )}
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-bone font-editorial leading-tight">{title}</h1>
-            {subtitle && <p className="text-muted mt-1 text-sm">{subtitle}</p>}
+          <div className="min-w-0 flex-1">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-bone font-editorial leading-tight break-words">
+              {title}
+            </h1>
+            {subtitle && <p className="text-muted mt-1 text-xs sm:text-sm leading-relaxed">{subtitle}</p>}
           </div>
         </div>
-        {action && <div>{action}</div>}
+        {action && <div className="shrink-0 w-full sm:w-auto">{action}</div>}
       </div>
     </div>
   );

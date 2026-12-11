@@ -72,14 +72,14 @@ export default function VerdictCarousel({ recommendations: recs }: VerdictCarous
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 sm:space-y-8">
       {/* Dynamic Header */}
-      <div className="flex items-end justify-between px-1 md:px-0">
+      <div className="flex items-end justify-between px-0.5 md:px-0">
         <div className="space-y-1">
-          <h1 className="text-3xl sm:text-5xl font-bold text-bone font-editorial tracking-tight">
+          <h1 className="text-2xl sm:text-5xl font-bold text-bone font-editorial tracking-tight">
             {recs.length} verdicts pending.
           </h1>
-          <p className="text-muted text-base sm:text-lg">Your crew is waiting. Time to close the loop.</p>
+          <p className="text-muted text-xs sm:text-lg">Your crew is waiting. Time to close the loop.</p>
         </div>
         <Link href="/watchlist" className="text-sm font-bold text-cinema-red hover:text-cinema-red/80 transition-colors hidden sm:block mb-2">
           View all
@@ -88,7 +88,7 @@ export default function VerdictCarousel({ recommendations: recs }: VerdictCarous
 
       {/* Main Card */}
       <div className="relative group">
-        <div className="relative w-full rounded-2xl overflow-hidden border border-white/5 bg-[#0a0a0a] min-h-[400px] flex flex-col justify-end shadow-2xl">
+        <div className="relative w-full rounded-2xl overflow-hidden border border-white/5 bg-[#0a0a0a] min-h-[290px] sm:min-h-[400px] flex flex-col justify-end shadow-2xl">
           
           {/* Background Image with Key for smooth switching */}
           <Link href={`/title/${title.id}`} key={title.id} className="absolute inset-0 transition-opacity duration-700 animate-in fade-in cursor-pointer z-0">
@@ -110,8 +110,8 @@ export default function VerdictCarousel({ recommendations: recs }: VerdictCarous
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/80 via-transparent to-transparent" />
 
           {/* Card Content */}
-          <div key={`content-${currentIndex}`} className="relative z-10 p-8 sm:p-12 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <div className="flex items-center gap-3 mb-4">
+          <div key={`content-${currentIndex}`} className="relative z-10 p-5 sm:p-12 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-bone bg-cinema-red px-2.5 py-1 rounded">
                 {recommender?.displayName ? `${recommender.displayName}'s Pick` : 'Top Pick'}
               </span>
@@ -121,12 +121,12 @@ export default function VerdictCarousel({ recommendations: recs }: VerdictCarous
             </div>
 
             <Link href={`/title/${title.id}`} className="block w-fit group/title">
-              <h2 className="text-4xl sm:text-6xl font-bold text-bone font-editorial mb-3 leading-none tracking-tight group-hover/title:text-cinema-red transition-colors">
+              <h2 className="text-2xl sm:text-4xl md:text-6xl font-bold text-bone font-editorial mb-2 sm:mb-3 leading-tight tracking-tight group-hover/title:text-cinema-red transition-colors">
                 {title.title}
               </h2>
             </Link>
 
-            <p className="text-muted text-sm sm:text-base font-medium mb-6 flex items-center gap-2">
+            <p className="text-muted text-xs sm:text-base font-medium mb-4 sm:mb-6 flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span>{title.releaseYear}</span>
               <span className="opacity-30">·</span>
               <span>{title.type === 'movie' ? 'Movie' : 'Series'}</span>

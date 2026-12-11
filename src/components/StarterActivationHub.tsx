@@ -21,7 +21,7 @@ function HubCard({ title, subtitle, icon, actionLabel, onClick, href, primary = 
   const CardWrapper = ({ children }: { children: React.ReactNode }) => (
     <motion.div
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
-      className="flex-1 min-w-[280px] rounded-3xl bg-[#111] border border-border p-8 flex flex-col items-start group relative overflow-hidden"
+      className="flex-1 min-w-0 w-full rounded-2xl sm:rounded-3xl bg-[#111] border border-border p-5 sm:p-8 flex flex-col items-start group relative overflow-hidden"
     >
       {/* Subtle background glow on hover */}
       <div className="absolute inset-0 bg-gradient-to-br from-cinema-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -87,20 +87,20 @@ export default function StarterActivationHub() {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="w-full rounded-[40px] bg-ink border border-border p-10 sm:p-14 relative overflow-hidden mb-12 shadow-2xl"
+      className="w-full rounded-2xl sm:rounded-[40px] bg-ink border border-border p-5 sm:p-10 md:p-14 relative overflow-hidden mb-8 sm:mb-12 shadow-2xl"
     >
       {/* Background Ambience */}
       <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-cinema-red/5 blur-[120px] rounded-full translate-x-1/4 -translate-y-1/4 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-brick/5 blur-[100px] rounded-full -translate-x-1/4 translate-y-1/4 pointer-events-none" />
 
       {/* Header */}
-      <motion.div variants={itemVariants} className="mb-12 relative z-10">
-        <div className="flex items-center gap-2 mb-3">
+      <motion.div variants={itemVariants} className="mb-8 sm:mb-12 relative z-10">
+        <div className="flex items-center gap-2 mb-2.5 sm:mb-3">
           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-cinema-red">Start Here</span>
           <div className="h-[1px] w-8 bg-cinema-red/30" />
         </div>
-        <div className="flex items-center gap-4">
-          <h2 className="text-4xl sm:text-6xl font-bold text-bone font-editorial tracking-tight">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <h2 className="text-2xl sm:text-4xl md:text-6xl font-bold text-bone font-editorial tracking-tight">
             Start your Rec&apos;d Club.
           </h2>
           <motion.div
@@ -113,12 +113,12 @@ export default function StarterActivationHub() {
               repeat: Infinity,
               ease: "easeInOut"
             }}
-            className="text-cinema-red"
+            className="text-cinema-red shrink-0"
           >
-            <Sparkles size={40} strokeWidth={1.5} />
+            <Sparkles className="w-7 h-7 sm:w-10 sm:h-10" strokeWidth={1.5} />
           </motion.div>
         </div>
-        <p className="text-xl text-muted/80 mt-4 font-medium">
+        <p className="text-sm sm:text-xl text-muted/80 mt-3 sm:mt-4 font-medium">
           Every rec gets a verdict. Make your first move.
         </p>
       </motion.div>

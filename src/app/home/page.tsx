@@ -397,8 +397,8 @@ export default function HomePage() {
 
       <InviteModal isOpen={inviteOpen} onClose={() => setInviteOpen(false)} />
 
-      {/* Dev Toggle (Hidden in bottom-left) */}
-      <div className="fixed bottom-4 left-4 z-[100] opacity-5 hover:opacity-100 transition-opacity">
+      {/* Dev Toggle (Desktop only so it never overlaps mobile bottom nav) */}
+      <div className="hidden md:block fixed bottom-4 left-4 z-[100] opacity-5 hover:opacity-100 transition-opacity">
         <button 
           onClick={() => setForceToggle(forceToggle === null ? !isFirstTimeUser : !forceToggle)}
           className="bg-bone text-ink text-[8px] px-1.5 py-0.5 rounded font-bold uppercase"

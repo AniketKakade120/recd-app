@@ -28,44 +28,46 @@ export default function WatchlistPage() {
 
   return (
     <>
-      <div className="space-y-12 page-enter pb-16">
+      <div className="space-y-6 sm:space-y-12 page-enter pb-6 sm:pb-16">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 px-1">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-4 sm:mb-8">
           <div className="max-w-xl">
-            <h1 className="text-4xl md:text-5xl font-bold font-editorial text-bone mb-3 leading-tight tracking-tight">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold font-editorial text-bone mb-1.5 sm:mb-3 leading-tight tracking-tight">
               My Watchlist
             </h1>
-            <p className="text-base text-muted leading-relaxed">
+            <p className="text-xs sm:text-base text-muted leading-relaxed">
               The stories you want to see, recommended by people you trust.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
              <button 
                onClick={() => setShowCreateModal(true)}
-               className="px-6 py-3 bg-cinema-red text-bone font-bold rounded-xl hover:bg-cinema-red/90 transition-all btn-press shadow-lg shadow-cinema-red/20 text-sm"
+               className="flex-1 sm:flex-none min-h-[44px] px-6 py-2.5 bg-cinema-red text-bone font-bold rounded-xl hover:bg-cinema-red/90 transition-all btn-press shadow-lg shadow-cinema-red/20 text-sm"
              >
                Create List
              </button>
-              <button className="p-3.5 bg-surface border border-border text-bone rounded-xl hover:bg-surface-hover transition-all btn-press">
-                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <button
+                onClick={() => router.push('/explore')}
+                aria-label="Explore titles"
+                className="w-11 h-11 flex items-center justify-center bg-surface border border-border text-bone rounded-xl hover:bg-surface-hover transition-all btn-press shrink-0"
+              >
+                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
               </button>
           </div>
         </div>
 
-
-
         {/* Navigation Tabs */}
-        <div className="relative mb-10 border-b border-white/5 px-1">
-          <div className="flex items-center gap-8 overflow-x-auto pb-px scrollbar-hide">
+        <div className="relative mb-6 sm:mb-10 border-b border-white/5">
+          <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto pb-px hide-scrollbar">
              {tabs.map(tab => {
                const isActive = activeTab === tab.id;
                return (
                  <button 
                    key={tab.id}
                    onClick={() => setActiveTab(tab.id as any)}
-                   className={`relative py-4 text-xs font-bold transition-all ${
+                   className={`relative min-h-[44px] py-3 text-xs font-bold transition-all whitespace-nowrap ${
                      isActive ? 'text-bone' : 'text-muted hover:text-bone/60'
                    }`}
                  >
@@ -81,19 +83,19 @@ export default function WatchlistPage() {
 
         {/* Content */}
         {activeTab === 'lists' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
              {watchlistLists.map(list => (
                <ListCard key={list.id} list={list} />
              ))}
              {watchlistLists.length === 0 && (
-               <div className="col-span-full py-20 text-center bg-surface border border-dashed border-border rounded-[40px]">
-                  <p className="text-muted text-lg mb-6">No lists yet. Create one for a mood, a weekend, or a friend’s chaotic recs.</p>
-                  <button onClick={() => setShowCreateModal(true)} className="text-cinema-red font-bold uppercase tracking-widest text-sm">Create List</button>
+               <div className="col-span-full py-14 sm:py-20 px-4 text-center bg-surface border border-dashed border-border rounded-2xl sm:rounded-[40px]">
+                  <p className="text-muted text-sm sm:text-lg mb-5 sm:mb-6">No lists yet. Create one for a mood, a weekend, or a friend’s chaotic recs.</p>
+                  <button onClick={() => setShowCreateModal(true)} className="min-h-[44px] px-4 text-cinema-red font-bold uppercase tracking-widest text-xs sm:text-sm">Create List</button>
                </div>
              )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 gap-y-5 sm:gap-x-6 sm:gap-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
              {filteredItems.map(item => (
                <WatchlistItemCard key={item.id} item={item} />
              ))}

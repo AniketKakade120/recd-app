@@ -328,15 +328,15 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
   const mockSynopsis = title.overview || "A remote harbor town becomes the center of a quiet mystery after a stranger arrives with a secret that changes everyone around him.";
 
   return (
-    <div className="max-w-[1440px] mx-auto pb-24 lg:pb-12">
+    <div className="max-w-[1440px] mx-auto pb-20 lg:pb-12">
       
       {/* Navigation Layer */}
-      <div className="px-4 sm:px-6 lg:px-12 py-4 flex items-center relative z-20">
+      <div className="sm:px-2 lg:px-6 py-1 sm:py-3 flex items-center relative z-20">
         <Breadcrumbs items={breadcrumbItems} />
         <MobileBackLink label={mobileBackLabel} href={mobileBackHref} />
       </div>
 
-      <div className="relative w-full h-[50vh] min-h-[280px] sm:min-h-[350px] lg:h-[60vh] flex items-end -mt-6 md:-mt-10 overflow-hidden">
+      <div className="relative w-full min-h-[320px] sm:min-h-[360px] lg:h-[60vh] flex items-end rounded-2xl lg:rounded-none overflow-hidden mb-6 lg:mb-0">
         <div className="absolute inset-0 bg-ink z-0">
           <div className={`absolute inset-0 poster-gradient-${title.posterGradient || '1'} opacity-30`} />
           {title.backdropUrl && !heroImageError && (
@@ -347,12 +347,12 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
               onError={() => setHeroImageError(true)}
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
         </div>
 
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-12 pb-8 flex flex-col md:flex-row items-start md:items-end gap-6 md:gap-10">
-          <div className="shrink-0 w-32 md:w-48 lg:w-64 aspect-[2/3] rounded-xl overflow-hidden shadow-2xl border border-bone/10 relative bg-surface">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-12 pt-8 pb-6 sm:pb-8 flex flex-col md:flex-row items-start md:items-end gap-4 sm:gap-6 md:gap-10">
+          <div className="shrink-0 w-24 sm:w-32 md:w-48 lg:w-64 aspect-[2/3] rounded-xl overflow-hidden shadow-2xl border border-bone/10 relative bg-surface">
              <div className={`absolute inset-0 poster-gradient-${title.posterGradient || '1'} opacity-60`} />
              {title.posterUrl && !posterImageError && (
                <img 
@@ -364,8 +364,8 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
              )}
           </div>
 
-          <div className="flex-1 min-w-0 pb-2">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
+          <div className="flex-1 min-w-0 pb-1 sm:pb-2">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2.5 sm:mb-4">
               {viewerContext?.verdictState && (
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded border border-white/10 bg-white/5 text-bone/70">
                   {viewerContext.verdictState === 'verdict_given' ? 'Verdict Given' : 'Verdict Pending'}
@@ -374,11 +374,11 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
               {recommendation?.primaryStamp && <StampBadge stamp={recommendation.primaryStamp} size="sm" />}
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold font-editorial text-bone leading-tight tracking-tight mb-3">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-bold font-editorial text-bone leading-tight tracking-tight mb-2 sm:mb-3 break-words">
               {title.title}
             </h1>
             
-            <div className="flex flex-wrap items-center gap-2 text-sm text-bone/70 mb-6 font-medium">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-bone/70 mb-4 sm:mb-6 font-medium">
               <span>{title.releaseYear || '2024'}</span>
               <span>·</span>
               <span>{title.format || (title.type === 'movie' ? 'Movie' : 'Series')}</span>

@@ -381,26 +381,26 @@ export default function ExplorePage() {
         </section>
       ) : (
         /* ── DISCOVERY SHELVES ──────────────────────────────────────────── */
-        <div className="space-y-12 pb-10">
+        <div className="space-y-8 sm:space-y-12 pb-6 sm:pb-10">
           
           {/* Trending in India */}
           <section>
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-bone font-editorial tracking-tight">Trending in <span className="text-cinema-red">India</span></h2>
-              <Link href="/explore" className="text-xs font-bold text-cinema-red uppercase tracking-widest hover:opacity-80 transition-opacity">View All</Link>
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+              <h2 className="text-xl sm:text-2xl font-bold text-bone font-editorial tracking-tight">Trending in <span className="text-cinema-red">India</span></h2>
+              <Link href="/explore" className="min-h-[36px] inline-flex items-center text-xs font-bold text-cinema-red uppercase tracking-widest hover:opacity-80 transition-opacity">View All</Link>
             </div>
-            <div className="flex gap-5 overflow-x-auto pb-6 hide-scrollbar snap-x">
+            <div className="flex gap-3.5 sm:gap-5 overflow-x-auto pb-4 sm:pb-6 hide-scrollbar snap-x">
               {trendingTitles.length > 0 ? trendingTitles.map(t => {
                 const rec = recommendations.find(r => r.titleId === t.id);
                 return (
-                  <div key={t.id} className="w-[160px] sm:w-[180px] md:w-[220px] shrink-0 snap-start">
+                  <div key={t.id} className="w-[144px] sm:w-[180px] md:w-[220px] shrink-0 snap-start">
                     <MovieCard title={t} stamp={rec?.primaryStamp} showRecommendAction />
                   </div>
                 );
               }) : (
                 [1,2,3,4,5,6].map(i => (
-                  <div key={i} className="w-[160px] sm:w-[180px] md:w-[220px] shrink-0 snap-start">
-                    <div className="aspect-[2/3] rounded-[24px] bg-surface border border-border/20 animate-pulse relative overflow-hidden">
+                  <div key={i} className="w-[144px] sm:w-[180px] md:w-[220px] shrink-0 snap-start">
+                    <div className="aspect-[2/3] rounded-2xl sm:rounded-[24px] bg-surface border border-border/20 animate-pulse relative overflow-hidden">
                        <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent" />
                     </div>
                   </div>
@@ -411,7 +411,7 @@ export default function ExplorePage() {
 
           {/* Crew Powered Discovery - Only show if not a first-time user OR if there is actual crew content */}
           {!isFirstTimeUser && crewShelves.length > 0 && (
-            <div className="py-12 px-6 -mx-6 sm:px-10 sm:-mx-8 rounded-[40px] bg-cinema-red/[0.03] border border-cinema-red/10 my-10 relative overflow-hidden">
+            <div className="py-8 sm:py-12 px-4 -mx-4 sm:px-8 sm:-mx-6 rounded-2xl sm:rounded-[40px] bg-cinema-red/[0.03] border border-cinema-red/10 my-6 sm:my-10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-cinema-red/5 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2" />
               
               <div className="flex items-center gap-3 mb-8 relative z-10">

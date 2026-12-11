@@ -88,9 +88,9 @@ export default function RecommendationCard({ recommendation: rec, compact = fals
   }
 
   return (
-    <div className="rounded-xl bg-surface/80 backdrop-blur-md border border-border p-4 card-hover flex gap-4 group relative overflow-hidden active:scale-[0.98] transition-transform">
+    <div className="rounded-xl bg-surface/80 backdrop-blur-md border border-border p-3 sm:p-4 card-hover flex gap-3 sm:gap-4 group relative overflow-hidden active:scale-[0.98] transition-transform">
       <Link href={linkHref} className="shrink-0 relative z-10">
-        <div className={`w-[100px] sm:w-[120px] aspect-[2/3] rounded-lg overflow-hidden bg-surface relative`}>
+        <div className={`w-20 sm:w-[120px] aspect-[2/3] rounded-lg overflow-hidden bg-surface relative`}>
           <div className={`absolute inset-0 poster-gradient-${title.posterGradient || '1'} opacity-60`} />
           {title.posterUrl && !imageError && (
             <img 
@@ -106,8 +106,8 @@ export default function RecommendationCard({ recommendation: rec, compact = fals
       </Link>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <div className="flex items-start justify-between gap-2 mb-1 relative z-10">
-          <Link href={linkHref} className="min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-1.5 sm:gap-2 mb-1 relative z-10">
+          <Link href={linkHref} className="min-w-0 flex-1">
             <h3 className="font-semibold text-sm text-bone truncate hover:text-cinema-red transition-colors">{title.title}</h3>
           </Link>
           {rec.primaryStamp && <StampBadge stamp={rec.primaryStamp} size="xs" />}
@@ -136,8 +136,8 @@ export default function RecommendationCard({ recommendation: rec, compact = fals
           <p className="text-xs text-muted/80 italic line-clamp-2 mb-3 leading-relaxed">&ldquo;{rec.reason}&rdquo;</p>
         )}
 
-        <div className="mt-auto">
-          <div className="flex items-center gap-3 mb-3">
+        <div className="mt-auto relative z-10">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2.5 sm:mb-3">
             <span className={`text-[10px] font-bold uppercase tracking-[0.1em] px-2 py-0.5 rounded border border-white/5 bg-white/5 ${verdictLabel.color}`}>
               {verdictLabel.label}
             </span>
@@ -154,7 +154,7 @@ export default function RecommendationCard({ recommendation: rec, compact = fals
                 <button 
                   key={i}
                   onClick={(e) => handleAction(e, action!.action)}
-                  className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all btn-press ${
+                  className={`min-h-[36px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all btn-press ${
                     i === 0 && action === actions.primary
                       ? 'bg-cinema-red text-bone hover:bg-cinema-red/90 shadow-lg shadow-cinema-red/10'
                       : action === actions.tertiary

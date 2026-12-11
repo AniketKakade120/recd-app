@@ -42,8 +42,8 @@ export default function JournalEntryCard({ entry, isReadOnly }: JournalEntryCard
         {/* Click Overlay */}
         <Link href={`/title/${entry.tmdbId}`} className="absolute inset-0 z-0" aria-label={`View details for ${entry.title}`} />
         
-        {/* Header Image Area (Poster Oriented) */}
-        <div className="relative aspect-[2/3] overflow-hidden bg-ink w-full">
+        {/* Header Image Area (Compact 4:3 on mobile, 2:3 poster on sm+) */}
+        <div className="relative aspect-[4/3] sm:aspect-[2/3] overflow-hidden bg-ink w-full">
           <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-black/40 z-10" />
           
           {(entry.posterPath || entry.backdropPath) && !imageError ? (
@@ -63,7 +63,8 @@ export default function JournalEntryCard({ entry, isReadOnly }: JournalEntryCard
               <div className="relative" onClick={(e) => e.preventDefault()}>
                  <button 
                    onClick={(e) => { e.stopPropagation(); setShowMenu(!showMenu); }}
-                   className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/20 transition-colors shadow-lg"
+                   aria-label="Journal entry options"
+                   className="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-black/55 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/20 transition-colors shadow-lg"
                  >
                    <MoreHorizontal size={16} />
                  </button>
@@ -102,7 +103,7 @@ export default function JournalEntryCard({ entry, isReadOnly }: JournalEntryCard
         </div>
 
         {/* Content Area (Stamp, Verdict & CTAs) */}
-        <div className="p-5 flex-1 flex flex-col z-10 bg-surface border-t border-border/50">
+        <div className="p-4 sm:p-5 flex-1 flex flex-col z-10 bg-surface border-t border-border/50">
           {entry.stamp && (
             <div className="mb-3">
               <StampBadge stamp={entry.stamp as any} size="sm" variant="filled" />
@@ -110,15 +111,15 @@ export default function JournalEntryCard({ entry, isReadOnly }: JournalEntryCard
           )}
           
           {entry.shortVerdict && (
-            <p className="text-sm text-bone/90 italic border-l-2 border-cinema-red/50 pl-3 py-1 line-clamp-4">
+            <p className="text-sm text-bone/90 italic border-l-2 border-cinema-red/50 pl-3 py-1 line-clamp-3 sm:line-clamp-4">
               "{entry.shortVerdict}"
             </p>
           )}
 
-          <div className="mt-auto pt-5 flex flex-col gap-2">
+          <div className="mt-auto pt-4 sm:pt-5 flex flex-col gap-2">
             <button 
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); setShowShare(true); }}
-              className="w-full py-2.5 rounded-xl bg-cinema-red text-bone font-bold text-sm hover:bg-cinema-red/90 transition-colors flex items-center justify-center gap-2"
+              className="w-full min-h-[44px] py-2.5 rounded-xl bg-cinema-red text-bone font-bold text-sm hover:bg-cinema-red/90 transition-colors flex items-center justify-center gap-2 btn-press"
             >
               <Share2 size={16} />
               Share Verdict
@@ -146,7 +147,7 @@ export default function JournalEntryCard({ entry, isReadOnly }: JournalEntryCard
                   }
                 }); 
               }}
-              className="w-full py-2.5 rounded-xl bg-ink border border-border text-bone font-bold text-sm hover:bg-white/5 transition-colors"
+              className="w-full min-h-[44px] py-2.5 rounded-xl bg-ink border border-border text-bone font-bold text-sm hover:bg-white/5 transition-colors btn-press"
             >
               Recommend
             </button>

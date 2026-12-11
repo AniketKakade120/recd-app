@@ -20,9 +20,11 @@ export default function MobileBackLink({ label, href, className = '' }: MobileBa
   };
 
   const content = (
-    <div className={`flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted hover:text-cinema-red transition-colors duration-200 ${className}`}>
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 12H5M12 19l-7-7 7-7"/>
+    <div
+      className={`inline-flex items-center gap-2 min-h-[44px] -ml-2 px-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted hover:text-cinema-red active:text-cinema-red transition-colors duration-200 ${className}`}
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
       </svg>
       <span>Back to {label}</span>
     </div>
@@ -30,14 +32,14 @@ export default function MobileBackLink({ label, href, className = '' }: MobileBa
 
   if (href) {
     return (
-      <Link href={href} className="md:hidden block">
+      <Link href={href} className="md:hidden inline-block">
         {content}
       </Link>
     );
   }
 
   return (
-    <button onClick={handleClick} className="md:hidden block">
+    <button onClick={handleClick} className="md:hidden inline-block">
       {content}
     </button>
   );

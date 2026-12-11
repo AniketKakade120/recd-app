@@ -41,7 +41,7 @@ export default function GroupDetailPage({ params }: { params: Promise<{ id: stri
   return (
     <div className="space-y-6">
       <PageHeader 
-        title={<span className="text-5xl md:text-6xl">{group.name}</span>}
+        title={<span className="text-2xl sm:text-4xl md:text-6xl">{group.name}</span>}
         subtitle={group.vibe} 
         breadcrumbItems={[
           { label: 'Groups', href: '/groups' },
@@ -50,9 +50,9 @@ export default function GroupDetailPage({ params }: { params: Promise<{ id: stri
         mobileBackLabel="Groups"
         mobileBackHref="/groups"
         action={
-          <div className="flex gap-2">
-            <button onClick={() => setInviteOpen(true)} className="px-3 py-1.5 bg-surface border border-border text-bone/70 rounded-lg text-xs font-medium hover:bg-surface-hover btn-press">Invite</button>
-            <button onClick={() => openRecommendModal({ groupId: group.id })} className="px-3 py-1.5 bg-cinema-red text-bone rounded-lg text-xs font-semibold hover:bg-cinema-red/90 btn-press inline-block">Rec to Group</button>
+          <div className="flex gap-2 w-full sm:w-auto">
+            <button onClick={() => setInviteOpen(true)} className="flex-1 sm:flex-none min-h-[42px] px-4 py-2 bg-surface border border-border text-bone/80 rounded-xl text-xs font-semibold hover:bg-surface-hover btn-press">Invite</button>
+            <button onClick={() => openRecommendModal({ groupId: group.id })} className="flex-1 sm:flex-none min-h-[42px] px-4 py-2 bg-cinema-red text-bone rounded-xl text-xs font-semibold hover:bg-cinema-red/90 btn-press">Rec to Group</button>
           </div>
         } 
       />
@@ -101,7 +101,7 @@ export default function GroupDetailPage({ params }: { params: Promise<{ id: stri
           <button 
             key={f} 
             onClick={() => setFilter(f)}
-            className={`pb-3 text-xs font-bold uppercase tracking-widest transition-all relative ${
+            className={`min-h-[44px] py-2.5 text-xs font-bold uppercase tracking-widest transition-all relative ${
               filter === f ? 'text-bone' : 'text-muted hover:text-bone/80'
             }`}
           >

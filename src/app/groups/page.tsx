@@ -57,29 +57,29 @@ export default function GroupsPage() {
   };
 
   return (
-    <div className="space-y-16 pb-20 page-enter">
+    <div className="space-y-8 sm:space-y-16 pb-6 sm:pb-20 page-enter">
       {/* Header Section */}
-      <div className="relative rounded-[40px] overflow-hidden bg-surface border border-white/5 p-6 sm:p-8 md:p-12 text-center shadow-2xl">
+      <div className="relative rounded-2xl sm:rounded-[40px] overflow-hidden bg-surface border border-white/5 p-5 sm:p-8 md:p-12 text-center shadow-2xl">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-cinema-red to-transparent opacity-50" />
         
-        <p className="text-[10px] font-black text-cinema-red uppercase tracking-[0.3em] mb-4">Find Your Crew</p>
-        <h1 className="text-4xl md:text-6xl font-bold text-bone font-editorial mb-6 leading-tight tracking-tight">
+        <p className="text-[10px] font-black text-cinema-red uppercase tracking-[0.3em] mb-2.5 sm:mb-4">Find Your Crew</p>
+        <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold text-bone font-editorial mb-3 sm:mb-6 leading-tight tracking-tight">
           Great taste is better <br className="hidden md:block" /> together.
         </h1>
-        <p className="text-base text-muted max-w-xl mx-auto leading-relaxed mb-10">
+        <p className="text-xs sm:text-base text-muted max-w-xl mx-auto leading-relaxed mb-6 sm:mb-10">
           Join groups to find your signal in the noise. Discuss picks, track group taste, and see what&apos;s actually worth your time.
         </p>
         
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4">
           <button 
             onClick={() => setShowCreateModal(true)}
-            className="w-full sm:w-auto px-10 py-4 bg-cinema-red text-bone font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-cinema-red/90 transition-all btn-press shadow-xl shadow-cinema-red/20 text-xs"
+            className="w-full sm:w-auto min-h-[46px] px-8 sm:px-10 py-3.5 bg-cinema-red text-bone font-black uppercase tracking-[0.18em] rounded-xl sm:rounded-2xl hover:bg-cinema-red/90 transition-all btn-press shadow-xl shadow-cinema-red/20 text-xs"
           >
             + Create a Crew
           </button>
           <button 
             onClick={() => setIsJoining(true)}
-            className="w-full sm:w-auto px-10 py-4 bg-white/5 border border-white/10 text-bone font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-white/10 transition-all btn-press text-xs"
+            className="w-full sm:w-auto min-h-[46px] px-8 sm:px-10 py-3.5 bg-white/5 border border-white/10 text-bone font-black uppercase tracking-[0.18em] rounded-xl sm:rounded-2xl hover:bg-white/10 transition-all btn-press text-xs"
           >
             Join with Code
           </button>
@@ -88,10 +88,10 @@ export default function GroupsPage() {
 
       {/* Join form */}
       {isJoining && (
-        <div className="rounded-[32px] bg-ink border border-white/10 p-8 shadow-2xl animate-in slide-in-from-top-4 duration-500">
-          <div className="flex items-center justify-between mb-6">
+        <div className="rounded-2xl sm:rounded-[32px] bg-ink border border-white/10 p-5 sm:p-8 shadow-2xl animate-in slide-in-from-top-4 duration-500">
+          <div className="flex items-center justify-between mb-4 sm:mb-6">
             <h3 className="font-bold text-lg text-bone font-editorial">Enter invite code</h3>
-            <button onClick={() => setIsJoining(false)} className="p-2 text-muted hover:text-bone">
+            <button onClick={() => setIsJoining(false)} aria-label="Close invite form" className="w-10 h-10 flex items-center justify-center rounded-full text-muted hover:text-bone hover:bg-white/5">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>
