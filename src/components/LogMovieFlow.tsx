@@ -156,6 +156,7 @@ export default function LogMovieFlow({ isOpen, onClose, initialTitle, onSuccess,
       title={step === 1 ? "Find what you watched" : "Log to Journal"}
       subtitle={selectedTitle?.title}
       noPadding={true}
+      fullScreenMobile={true}
     >
       {success ? (
         <div className="flex-1 overflow-y-auto p-10 flex flex-col items-center justify-center text-center">

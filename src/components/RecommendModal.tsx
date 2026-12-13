@@ -109,6 +109,7 @@ export default function RecommendModal() {
       subtitle="Put your taste on the line"
       maxWidth="max-w-2xl"
       noPadding={true}
+      fullScreenMobile={true}
     >
 
         {/* Success State */}

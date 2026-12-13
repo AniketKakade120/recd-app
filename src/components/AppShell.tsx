@@ -290,29 +290,27 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </main>
 
-      {/* Mobile Bottom Tab Bar (Hidden on /title/* where sticky title CTA bar sits) */}
-      {!isTitleDetail && (
-        <nav
-          aria-label="Primary mobile navigation"
-          className="md:hidden fixed bottom-0 left-0 right-0 border-t border-white/[0.08] bg-[#0b0b0d]/95 backdrop-blur-2xl z-50 flex items-center justify-between px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
-        >
-          {[...navItems, { name: 'Profile', path: '/profile', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> }].map(item => {
-            const isActive = pathname.startsWith(item.path);
-            return (
-              <Link key={item.path} href={item.path}
-                className={`relative flex-1 min-w-0 flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl transition-colors btn-press ${
-                  isActive ? 'text-cinema-red' : 'text-muted hover:text-bone'
-                }`}>
-                {isActive && (
-                  <span className="absolute top-0 w-5 h-[2px] rounded-full bg-cinema-red" aria-hidden="true" />
-                )}
-                <span className={!isActive ? 'opacity-65' : ''}>{item.icon}</span>
-                <span className="text-[10px] font-semibold mt-1 truncate max-w-full px-0.5">{item.name}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      )}
+      {/* Mobile Bottom Tab Bar */}
+      <nav
+        aria-label="Primary mobile navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 border-t border-white/[0.08] bg-[#0b0b0d]/95 backdrop-blur-2xl z-50 flex items-center justify-between px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      >
+        {[...navItems, { name: 'Profile', path: '/profile', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> }].map(item => {
+          const isActive = pathname.startsWith(item.path);
+          return (
+            <Link key={item.path} href={item.path}
+              className={`relative flex-1 min-w-0 flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl transition-colors btn-press ${
+                isActive ? 'text-cinema-red' : 'text-muted hover:text-bone'
+              }`}>
+              {isActive && (
+                <span className="absolute top-0 w-5 h-[2px] rounded-full bg-cinema-red" aria-hidden="true" />
+              )}
+              <span className={!isActive ? 'opacity-65' : ''}>{item.icon}</span>
+              <span className="text-[10px] font-semibold mt-1 truncate max-w-full px-0.5">{item.name}</span>
+            </Link>
+          );
+        })}
+      </nav>
 
       {/* Mobile FAB (Safe-area aware, hidden on /title/*) */}
       {!isTitleDetail && (

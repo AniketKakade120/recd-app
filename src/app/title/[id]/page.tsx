@@ -351,7 +351,41 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
         </div>
 
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-12 pt-8 pb-6 sm:pb-8 flex flex-col md:flex-row items-start md:items-end gap-4 sm:gap-6 md:gap-10">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-12 pt-6 sm:pt-8 pb-6 sm:pb-8 flex flex-col md:flex-row items-start md:items-end gap-4 sm:gap-6 md:gap-10">
+          {/* Mobile top-right floating icons over the movie card: Watchlist + Share */}
+          <div className="sm:hidden absolute top-4 right-4 z-20 flex items-center gap-2">
+            <button
+              onClick={toggleWatchlist}
+              aria-label={isSaved ? 'Remove from Watchlist' : 'Add to Watchlist'}
+              title={isSaved ? 'In Watchlist' : 'Add to Watchlist'}
+              className={`w-11 h-11 rounded-full backdrop-blur-md border flex items-center justify-center transition-all active:scale-95 shadow-lg ${
+                isSaved
+                  ? 'bg-bone text-ink border-bone'
+                  : 'bg-ink/75 text-bone border-white/15 hover:bg-ink/90'
+              }`}
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill={isSaved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText(window.location.href);
+                addToast('Link copied!', { type: 'success' });
+              }}
+              aria-label="Share title"
+              className="w-11 h-11 rounded-full bg-ink/75 backdrop-blur-md border border-white/15 text-bone flex items-center justify-center transition-all active:scale-95 shadow-lg"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+          </div>
+
           <div className="shrink-0 w-24 sm:w-32 md:w-48 lg:w-64 aspect-[2/3] rounded-xl overflow-hidden shadow-2xl border border-bone/10 relative bg-surface">
              <div className={`absolute inset-0 poster-gradient-${title.posterGradient || '1'} opacity-60`} />
              {title.posterUrl && !posterImageError && (
@@ -398,13 +432,13 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="grid grid-cols-2 gap-2.5 w-full sm:w-auto sm:flex sm:flex-wrap sm:items-center sm:gap-4">
               {actions ? (
                 <>
                   {actions.primary && (
                     <button
                       onClick={() => handleAction(actions.primary!.action)}
-                      className="px-8 py-3.5 bg-cinema-red text-bone rounded-xl font-bold btn-press hover:bg-cinema-red/90 transition-all shadow-lg shadow-cinema-red/20"
+                      className="min-h-[46px] px-4 sm:px-8 py-3 sm:py-3.5 bg-cinema-red text-bone rounded-xl font-bold text-sm sm:text-base btn-press hover:bg-cinema-red/90 transition-all shadow-lg shadow-cinema-red/20 flex items-center justify-center"
                     >
                       {actions.primary.label}
                     </button>
@@ -412,7 +446,7 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
                   {actions.secondary && (
                     <button 
                       onClick={() => handleAction(actions.secondary!.action)}
-                      className="px-6 py-3.5 bg-surface border border-border text-bone rounded-xl font-bold btn-press hover:bg-surface-hover transition-all"
+                      className="min-h-[46px] px-4 sm:px-6 py-3 sm:py-3.5 bg-surface border border-border text-bone rounded-xl font-bold text-sm sm:text-base btn-press hover:bg-surface-hover transition-all flex items-center justify-center"
                     >
                       {actions.secondary.label}
                     </button>
@@ -422,14 +456,14 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
                 <>
                   <button
                     onClick={() => openRecommendModal({ titleId: id })}
-                    className="px-8 py-3.5 bg-cinema-red text-bone rounded-xl font-bold btn-press hover:bg-cinema-red/90 transition-colors flex items-center gap-2"
+                    className="min-h-[46px] px-4 sm:px-8 py-3 sm:py-3.5 bg-cinema-red text-bone rounded-xl font-bold text-sm sm:text-base btn-press hover:bg-cinema-red/90 transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                     Recommend this
                   </button>
                   <button 
                     onClick={toggleWatchlist}
-                    className={`px-6 py-3.5 rounded-xl font-bold btn-press border transition-colors ${
+                    className={`hidden sm:inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-bold btn-press border transition-colors ${
                       isSaved ? 'bg-surface border-border text-bone' : 'bg-bone text-ink border-bone hover:bg-bone/90'
                     }`}
                   >
@@ -437,7 +471,7 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
                   </button>
                   <button 
                     onClick={() => setLogMovieOpen(true)}
-                    className="px-6 py-3.5 bg-surface text-bone rounded-xl font-bold btn-press border border-border hover:bg-surface-hover transition-colors"
+                    className="min-h-[46px] px-4 sm:px-6 py-3 sm:py-3.5 bg-surface text-bone rounded-xl font-bold text-sm sm:text-base btn-press border border-border hover:bg-surface-hover transition-colors flex items-center justify-center whitespace-nowrap"
                   >
                     Log to Journal
                   </button>
@@ -449,7 +483,8 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
                   navigator.clipboard.writeText(window.location.href);
                   addToast('Link copied!', { type: 'success' });
                 }}
-                className="w-12 h-12 flex items-center justify-center rounded-xl bg-surface/50 border border-border/50 text-bone hover:bg-surface transition-colors"
+                aria-label="Share title"
+                className="hidden sm:flex w-12 h-12 items-center justify-center rounded-xl bg-surface/50 border border-border/50 text-bone hover:bg-surface transition-colors"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               </button>
@@ -875,26 +910,6 @@ export default function TitleDetailPage({ params }: { params: Promise<{ id: stri
         </div>
       </div>
       
-
-      {/* STICKY MOBILE BOTTOM CTA BAR */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-surface/95 backdrop-blur-md border-t border-border p-3 flex gap-3 safe-area-bottom">
-        <button
-          onClick={() => router.push(`/recommend?titleId=${id}`)}
-          className="flex-1 py-3 bg-cinema-red text-bone rounded-xl font-bold btn-press hover:bg-cinema-red/90 transition-colors flex items-center justify-center gap-2 text-sm"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Recommend
-        </button>
-        <button
-          onClick={toggleWatchlist}
-          className={`px-5 py-3 rounded-xl font-bold btn-press border transition-colors text-sm ${
-            isSaved ? 'bg-surface border-border text-bone' : 'bg-bone text-ink border-bone'
-          }`}
-        >
-          {isSaved ? '✓ Saved' : '+ Watchlist'}
-        </button>
-      </div>
-
 
       {/* ADD TO LIST MODAL */}
       <AddToListModal isOpen={addToListOpen} onClose={() => setAddToListOpen(false)} titleId={title.id} />

@@ -99,6 +99,7 @@ export default function GiveVerdictModal() {
       title={isEdit ? 'Edit Verdict' : 'Give Verdict'}
       subtitle={title.title}
       noPadding={true}
+      fullScreenMobile={true}
     >
 
         {/* Success State */}
