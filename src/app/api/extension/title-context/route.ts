@@ -70,14 +70,22 @@ export async function GET(request: NextRequest) {
       if (rec && rec.status === 'verdict_pending') {
         const matchesTitle = rec.title_id === titleId || rec.title_id === String(tmdbId);
         if (matchesTitle) {
+          const rp = rec.profiles;
           pendingRecommendations.push({
             id: rec.id,
-            recommender: rec.profiles || {
-              id: rec.recommended_by,
-              displayName: 'Crew Member',
-              username: 'crew',
-              avatarUrl: null,
-            },
+            recommender: rp
+              ? {
+                  id: rp.id || rec.recommended_by,
+                  displayName: rp.display_name || rp.username || 'Crew Member',
+                  username: rp.username || 'crew',
+                  avatarUrl: rp.avatar_url || null,
+                }
+              : {
+                  id: rec.recommended_by,
+                  displayName: 'Crew Member',
+                  username: 'crew',
+                  avatarUrl: null,
+                },
             reason: rec.reason,
             confidenceScore: rec.confidence_score,
             moodTags: rec.mood_tags || [],

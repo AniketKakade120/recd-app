@@ -78,6 +78,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - public files (images, fonts, etc.)
      */
-    '/((?!api/auth|auth/callback|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!api/auth|api/extension|auth/callback|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

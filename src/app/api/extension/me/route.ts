@@ -33,7 +33,16 @@ export async function GET(request: NextRequest) {
       .eq('user_id', user.id)
       .eq('status', 'accepted');
 
-    const crew = (crewData || []).map((c: any) => c.profiles).filter(Boolean);
+    const crew = (crewData || [])
+      .map((c: any) => c.profiles)
+      .filter(Boolean)
+      .map((p: any) => ({
+        id: p.id,
+        username: p.username || 'user',
+        displayName: p.display_name || p.username || 'Crew Member',
+        avatarUrl: p.avatar_url || null,
+        tasteArchetype: p.taste_archetype || undefined,
+      }));
 
     // 3. Fetch groups user belongs to
     const { data: groupMemberships } = await supabase
@@ -41,7 +50,15 @@ export async function GET(request: NextRequest) {
       .select('group_id, groups:group_id (id, name, vibe, avatar_gradient)')
       .eq('user_id', user.id);
 
-    const groups = (groupMemberships || []).map((gm: any) => gm.groups).filter(Boolean);
+    const groups = (groupMemberships || [])
+      .map((gm: any) => gm.groups)
+      .filter(Boolean)
+      .map((g: any) => ({
+        id: g.id,
+        name: g.name || 'Untitled Crew',
+        vibe: g.vibe || '',
+        avatarGradient: g.avatar_gradient ?? undefined,
+      }));
 
     // 4. Fetch pending recommendations count
     const { count: pendingRecsCount } = await supabase
@@ -50,19 +67,33 @@ export async function GET(request: NextRequest) {
       .eq('user_id', user.id)
       .eq('recommendations.status', 'verdict_pending');
 
+    const fallbackUsername = user.email?.split('@')[0] || 'movie_fan';
+    const normalizedProfile = profile
+      ? {
+          id: profile.id,
+          username: profile.username || fallbackUsername,
+          displayName: profile.display_name || profile.username || user.user_metadata?.full_name || 'Movie Lover',
+          avatarUrl: profile.avatar_url || user.user_metadata?.avatar_url || null,
+          bio: profile.bio || undefined,
+          tasteArchetype: profile.taste_archetype || undefined,
+          tasteScore: profile.taste_score ?? 50,
+          onboardingCompleted: profile.onboarding_completed ?? true,
+        }
+      : {
+          id: user.id,
+          username: fallbackUsername,
+          displayName: user.user_metadata?.full_name || fallbackUsername || 'Movie Lover',
+          avatarUrl: user.user_metadata?.avatar_url || null,
+          tasteScore: 50,
+          onboardingCompleted: true,
+        };
+
     return jsonWithCors({
       user: {
         id: user.id,
         email: user.email,
       },
-      profile: profile || {
-        id: user.id,
-        username: user.email?.split('@')[0] || 'movie_fan',
-        display_name: user.user_metadata?.full_name || 'Movie Lover',
-        avatar_url: user.user_metadata?.avatar_url || null,
-        taste_score: 50,
-        onboarding_completed: true,
-      },
+      profile: normalizedProfile,
       crew,
       groups,
       pendingCount: pendingRecsCount || 0,

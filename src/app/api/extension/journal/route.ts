@@ -98,7 +98,22 @@ export async function POST(request: NextRequest) {
     return jsonWithCors({
       success: true,
       message: 'Logged to Verdict Journal',
-      entry,
+      entry: entry
+        ? {
+            id: entry.id,
+            userId: entry.user_id,
+            tmdbId: entry.tmdb_id,
+            mediaType: entry.media_type,
+            title: entry.title,
+            rating: entry.rating,
+            stamp: entry.stamp,
+            shortVerdict: entry.short_verdict,
+            watchedDate: entry.watched_date,
+            visibility: entry.visibility,
+            sourceType: entry.source_type,
+            createdAt: entry.created_at,
+          }
+        : null,
     }, request);
   } catch (error: any) {
     console.error('[Rec\'d Extension Journal] Exception:', error);
